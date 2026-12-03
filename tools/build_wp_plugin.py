@@ -76,7 +76,7 @@ def main():
         + css
         + f"{SCOPE} h1, {SCOPE} h2, {SCOPE} p:not([style]), {SCOPE} ol, {SCOPE} li, {SCOPE} label, {SCOPE} button, {SCOPE} input, {SCOPE} textarea, {SCOPE} summary"
         " { font-family: inherit !important; letter-spacing: normal !important; text-transform: none !important; }\n"
-        f"{SCOPE} h1, {SCOPE} h2 {{ color: inherit !important; font-weight: 700 !important; }}\n"
+        f"{SCOPE} h1, {SCOPE} h2, {SCOPE} h3 {{ color: inherit !important; font-weight: 700 !important; text-align: left !important; }}\n"
         # WordPress themes often style tables/images; keep the signature preview faithful.
         f"{SCOPE} .sig-preview table, {SCOPE} .sig-preview td {{ border: 0 !important; background: transparent !important; width: auto !important; margin: 0 !important; }}\n"
         f"{SCOPE} .sig-preview img {{ box-shadow: none !important; border-radius: 0 !important; }}\n"

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       UNE Life Signature Builder
  * Description:       Lets UNE Life staff create their official email signature. Add the shortcode [unelife_signature_builder] to any page.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            UNE Life IT
@@ -16,19 +16,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ULSB_VERSION', '1.0.0' );
+define( 'ULSB_VERSION', '1.0.1' );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_register_style( 'ulsb', plugins_url( 'assets/ulsb.css', __FILE__ ), array(), ULSB_VERSION );
 	wp_register_script( 'ulsb', plugins_url( 'assets/ulsb.js', __FILE__ ), array(), ULSB_VERSION, true );
 } );
 
 add_shortcode( 'unelife_signature_builder', function () {
-	wp_enqueue_style( 'ulsb' );
 	wp_enqueue_script( 'ulsb' );
+
+	// Styles are printed inline with the builder. Enqueuing them from inside a shortcode is
+	// too late for some themes, page builders and caching plugins, which then drop them.
+	$css = file_get_contents( __DIR__ . '/assets/ulsb.css' );
 
 	$banner = esc_url( plugins_url( 'assets/unelife-banner.png', __FILE__ ) );
 	$markup = '/*__MARKUP__*/';
 
-	return '<div class="ulsb" data-banner-url="' . $banner . '">' . $markup . '</div>';
+	return '<style id="ulsb-css">' . $css . '</style><div class="ulsb" data-banner-url="' . $banner . '">' . $markup . '</div>';
 } );
