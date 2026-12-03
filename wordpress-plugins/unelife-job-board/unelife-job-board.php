@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       UNE Life Job Board
  * Description:       Post and manage UNE Life job vacancies. Show the board on any page with the shortcode [unelife_jobs].
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            UNE Life IT
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ULJ_VERSION', '1.0.0' );
+define( 'ULJ_VERSION', '1.0.1' );
 define( 'ULJ_FILE', __FILE__ );
 define( 'ULJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ULJ_URL', plugin_dir_url( __FILE__ ) );
@@ -27,12 +27,37 @@ require_once ULJ_DIR . 'includes/frontend.php';
 register_activation_hook( __FILE__, 'ulj_activate' );
 register_deactivation_hook( __FILE__, 'ulj_deactivate' );
 
-/**
- * Register content types, add the standard UNE Life areas and job types, and refresh permalinks.
+/*
+ * Each site sets itself up the first time the plugin runs there. This covers single sites,
+ * network activation on multisite (where the activation hook only runs for the main site)
+ * and sites added to the network later.
  */
+add_action( 'init', 'ulj_maybe_setup', 20 );
+
+function ulj_maybe_setup() {
+	if ( get_option( 'ulj_setup_version' ) === ULJ_VERSION ) {
+		return;
+	}
+	ulj_seed_terms();
+	flush_rewrite_rules( false );
+	update_option( 'ulj_setup_version', ULJ_VERSION );
+}
+
 function ulj_activate() {
 	ulj_register_types();
+	delete_option( 'ulj_setup_version' );
+	ulj_maybe_setup();
+}
 
+function ulj_deactivate() {
+	delete_option( 'ulj_setup_version' );
+	flush_rewrite_rules();
+}
+
+/**
+ * Add the standard UNE Life areas and job types (skips any that already exist).
+ */
+function ulj_seed_terms() {
 	$departments = array(
 		'Events & Catering',
 		'Café Life',
@@ -60,10 +85,4 @@ function ulj_activate() {
 			wp_insert_term( $name, 'ulj_type' );
 		}
 	}
-
-	flush_rewrite_rules();
-}
-
-function ulj_deactivate() {
-	flush_rewrite_rules();
 }
