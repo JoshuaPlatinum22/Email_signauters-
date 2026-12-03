@@ -21,7 +21,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>Welcome to UNE Life.<br><span>Let's set up your email signature.</span></h1>
-      <p>Fill in your details, check the preview, then copy your signature straight into Outlook. Everything stays in your browser.</p>
+      <p>Fill in your details, check the preview, then copy your signature straight into Outlook. Nothing you type is saved or sent anywhere.</p>
     </div>
   </section>
 
@@ -30,15 +30,15 @@
     <section class="card form-card" aria-labelledby="form-title">
       <div class="step"><span class="step__num">1</span><h2 id="form-title">Your details</h2></div>
 
-      <form id="sigForm" novalidate autocomplete="on">
+      <form id="sigForm" novalidate autocomplete="off">
         <div class="field">
           <label for="fullName">Full name <span class="req">*</span></label>
-          <input id="fullName" name="fullName" type="text" placeholder="e.g. Alex Citizen" required autocomplete="name">
+          <input id="fullName" name="fullName" type="text" placeholder="e.g. Alex Citizen" required>
         </div>
 
         <div class="field">
           <label for="jobTitle">Position title <span class="req">*</span></label>
-          <input id="jobTitle" name="jobTitle" type="text" placeholder="e.g. IT Support Officer" required autocomplete="organization-title">
+          <input id="jobTitle" name="jobTitle" type="text" placeholder="e.g. IT Support Officer" required>
         </div>
 
         <div class="field">
@@ -49,7 +49,7 @@
         <div class="grid-2">
           <div class="field">
             <label for="phone">Phone <span class="opt">optional</span></label>
-            <input id="phone" name="phone" type="tel" placeholder="02 6773 XXXX" autocomplete="tel">
+            <input id="phone" name="phone" type="tel" placeholder="02 6773 XXXX">
           </div>
           <div class="field">
             <label for="mobile">Mobile <span class="opt">optional</span></label>
@@ -59,7 +59,7 @@
 
         <div class="field">
           <label for="email">UNE email address <span class="req">*</span></label>
-          <input id="email" name="email" type="email" placeholder="username@une.edu.au" required autocomplete="email">
+          <input id="email" name="email" type="email" placeholder="username@une.edu.au" required>
           <p class="hint" id="emailHint" hidden>Staff signatures should use a <strong>@une.edu.au</strong> address.</p>
         </div>
 

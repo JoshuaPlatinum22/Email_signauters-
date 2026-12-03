@@ -95,7 +95,6 @@
     preview.innerHTML = buildSignature(d);
     var emailBad = d.email && !/@une\.edu\.au$/i.test(d.email);
     $("emailHint").hidden = !emailBad;
-    save();
   }
 
   function validate() {
@@ -178,29 +177,13 @@
     setStatus("✓ Downloaded. You can open this file and copy from it later.");
   }
 
-  // ---- Persist the form for this viewer only (best effort) ----
-  function save() {
-    try {
-      var d = {};
-      fields.forEach(function (f) { d[f] = $(f).value; });
-      checks.forEach(function (c) { d[c] = $(c).checked; });
-      localStorage.setItem(STORE_KEY, JSON.stringify(d));
-    } catch (e) { /* storage unavailable */ }
-  }
-  function load() {
-    try {
-      var d = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      if (!d) return;
-      fields.forEach(function (f) { if (typeof d[f] === "string") $(f).value = d[f]; });
-      checks.forEach(function (c) { if (typeof d[c] === "boolean") $(c).checked = d[c]; });
-    } catch (e) { /* ignore */ }
-  }
+  // Never remember details: each visit starts blank (also clears data saved by the older version).
+  try { localStorage.removeItem(STORE_KEY); } catch (e) { /* storage unavailable */ }
 
   // ---- Wire up ----
   var defaultAddress = $("address").value;
+  $("sigForm").reset();
   $("bannerUrl").value = defaultBanner;
-  load();
-  if (!$("bannerUrl").value) $("bannerUrl").value = defaultBanner;
 
   $("sigForm").addEventListener("input", function (e) {
     if (e.target.classList) e.target.classList.remove("is-invalid");
