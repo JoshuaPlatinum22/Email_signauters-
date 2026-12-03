@@ -17,7 +17,10 @@
   var checks = ["showHours", "showMission", "showAck"];
 
   // Absolute URL for the bundled banner, so it still works once pasted into Outlook.
-  var defaultBanner = new URL("assets/unelife-banner.png", window.location.href).href;
+  // The WordPress plugin passes its own banner URL via data-banner-url.
+  var host = document.querySelector("[data-banner-url]");
+  var defaultBanner = host ? host.getAttribute("data-banner-url")
+                           : new URL("assets/unelife-banner.png", window.location.href).href;
 
   function esc(s) {
     return String(s)
