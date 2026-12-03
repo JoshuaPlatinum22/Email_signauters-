@@ -226,5 +226,13 @@
     });
   });
 
+  // In-text links that jump to another instruction tab.
+  document.querySelectorAll("[data-goto]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var tab = document.querySelector('.tab[data-tab="' + link.getAttribute("data-goto") + '"]');
+      if (tab) { tab.click(); tab.focus(); }
+    });
+  });
+
   render();
 })();

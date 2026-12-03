@@ -124,3 +124,4 @@ kbd { font-family: inherit; font-size: 12px; background: var(--bg); border: 1px 
 .tabpanel .sub + ol { margin-top: 4px; }
 .note { display: block; margin-top: 6px; padding: 8px 12px; background: var(--green-tint); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; font-size: 13.5px; color: #2f3a22; }
 p.note { margin-top: 14px; }
+.linkish { font: inherit; font-weight: 700; color: var(--green-dark); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }

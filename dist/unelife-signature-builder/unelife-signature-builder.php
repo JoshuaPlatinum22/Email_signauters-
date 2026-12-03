@@ -182,29 +182,13 @@ PO BOX U53</textarea>
           </ol>
         </div>
         <div class="tabpanel" data-panel="mailboxes" hidden>
-          <p class="lead">If you send from more than one mailbox (for example your own address and a team address like <em>events@une.edu.au</em>), each one can have its own signature.</p>
-
-          <h3>1. Copy a signature for the mailbox</h3>
+          <p class="lead">If you send from more than one mailbox (for example your own address and a team address like <em>events@une.edu.au</em>), you can save a signature for each one and choose which to use when you write an email.</p>
           <ol>
-            <li>Fill in this form with the details for that mailbox: change the <strong>UNE email address</strong> to the shared address (and the position title or phone, if they\'re different).</li>
-            <li>Click <strong>Copy signature</strong>.</li>
-          </ol>
-
-          <h3>2. Add it in Outlook</h3>
-          <ol>
-            <li>Open the shared mailbox, or go to <strong>Settings</strong> (gear icon) in the top-right corner.
-              <span class="note">No gear icon? Click the <strong>three dots (&hellip;)</strong> in the top-right corner, then <strong>Settings</strong>.</span></li>
-            <li>Navigate to <strong>Account</strong> &gt; <strong>Signatures</strong> (or <strong>Mail</strong> &gt; <strong>Compose and reply</strong> on the web).</li>
-            <li>Click <strong>New signature</strong> and give it a clear name (for example, <em>Support &ndash; Alex</em> or <em>Sales Shared</em>). <strong>Right-click</strong> inside the editing box and select <strong>Paste</strong> (<kbd>Ctrl</kbd>+<kbd>V</kbd> leaves out the banner image).</li>
-            <li>Under <strong>Select default signatures</strong>, choose the shared mailbox or account and set whether the signature applies to <strong>New messages</strong> and <strong>Replies/forwards</strong>.</li>
-            <li>Click <strong>Save</strong>.</li>
-          </ol>
-          <p class="note">If you have multiple signatures saved, you can switch between them while drafting an email using the <strong>Signature</strong> option in the message toolbar.</p>
-
-          <h3>Using Classic Outlook?</h3>
-          <ol>
-            <li><strong>File</strong> &rarr; <strong>Options</strong> &rarr; <strong>Mail</strong> &rarr; <strong>Signatures&hellip;</strong>, click <strong>New</strong>, name it and paste.</li>
-            <li>Under <strong>Choose default signature</strong>, pick the mailbox in the <strong>E-mail account</strong> drop-down and set <strong>New messages</strong> and <strong>Replies/forwards</strong>. Click <strong>OK</strong>.</li>
+            <li>Complete all the steps in the <button type="button" class="linkish" data-goto="outlook-new">Outlook on the web</button> instructions for each signature you need.
+              <span class="note">Before copying each extra signature, change the <strong>UNE email address</strong> in the form above (and the title or phone, if different), and give it a clear name in Outlook, such as <em>UNE Life &ndash; Events</em>.</span></li>
+            <li><strong>Compose a new email</strong>.</li>
+            <li>Open the <strong>Insert</strong> tab toward the top middle of the screen.</li>
+            <li>Click <strong>Signatures</strong> and select the signature you want.</li>
           </ol>
         </div>
       </div>
