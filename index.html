@@ -136,21 +136,32 @@ PO BOX U53</textarea>
           <button role="tab" class="tab is-active" aria-selected="true" data-tab="outlook-new">New Outlook / Web</button>
           <button role="tab" class="tab" aria-selected="false" data-tab="outlook-classic">Classic Outlook</button>
           <button role="tab" class="tab" aria-selected="false" data-tab="mobile">Phone</button>
+          <button role="tab" class="tab" aria-selected="false" data-tab="mailboxes">Multiple mailboxes</button>
         </div>
         <div class="tabpanel" data-panel="outlook-new">
           <ol>
-            <li>Click <strong>Copy signature</strong> above.</li>
-            <li>In Outlook, open <strong>Settings</strong> (gear icon) → <strong>Account</strong> → <strong>Signatures</strong>.</li>
-            <li>Click <strong>+ New signature</strong>, name it <em>UNE Life</em>, and paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>).</li>
-            <li>Set it as the default for <strong>New messages</strong> and <strong>Replies/forwards</strong>, then <strong>Save</strong>.</li>
+            <li>Click <strong>Copy signature</strong> above. A green "Signature copied" message appears under the buttons.</li>
+            <li>Open Outlook. In the <strong>top-right corner</strong> of the screen, next to your profile picture, click the <strong>three dots (&hellip;)</strong>.
+              <span class="note">If you see a gear icon there instead, click the gear and skip to step 4.</span></li>
+            <li>A menu opens showing <em>My Day</em>, <em>Sync</em> and <em>Settings</em>. Click <strong>Settings</strong>.</li>
+            <li>In the Settings window, click <strong>Account</strong> (or <strong>Accounts</strong>) in the left-hand list, then click <strong>Signatures</strong>.</li>
+            <li>If you have more than one mailbox, check the <strong>Email account</strong> drop-down at the top shows <em>your own</em> address.</li>
+            <li>Click <strong>+ New signature</strong> and type a name for it, e.g. <em>UNE Life</em>.</li>
+            <li>Click inside the large editing box and paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>. The signature should appear with the banner image.</li>
+            <li>Under <strong>Select default signatures</strong>, choose <em>UNE Life</em> for both <strong>For new messages</strong> and <strong>For replies/forwards</strong>.</li>
+            <li>Click <strong>Save</strong> at the bottom, then close Settings. Start a new email to check it appears.</li>
           </ol>
+          <p class="note">Banner not showing after pasting? Delete the signature, click <strong>Copy signature</strong> again and paste once more. Outlook sometimes needs a moment to fetch the image.</p>
         </div>
         <div class="tabpanel" data-panel="outlook-classic" hidden>
           <ol>
             <li>Click <strong>Copy signature</strong> above.</li>
-            <li>In Outlook, go to <strong>File</strong> → <strong>Options</strong> → <strong>Mail</strong> → <strong>Signatures…</strong></li>
-            <li>Click <strong>New</strong>, name it <em>UNE Life</em>, and paste into the edit box (<kbd>Ctrl</kbd>+<kbd>V</kbd>).</li>
-            <li>Choose it under <strong>New messages</strong> and <strong>Replies/forwards</strong>, then click <strong>OK</strong>.</li>
+            <li>In Outlook, click <strong>File</strong> (top left) → <strong>Options</strong> → <strong>Mail</strong>, then click the <strong>Signatures…</strong> button.</li>
+            <li>On the <strong>E-mail Signature</strong> tab, click <strong>New</strong>, type a name such as <em>UNE Life</em> and click <strong>OK</strong>.</li>
+            <li>Click inside the <strong>Edit signature</strong> box and paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+            <li>On the right under <strong>Choose default signature</strong>, set <strong>E-mail account</strong> to your own address.</li>
+            <li>Choose <em>UNE Life</em> for both <strong>New messages</strong> and <strong>Replies/forwards</strong>.</li>
+            <li>Click <strong>OK</strong>, then <strong>OK</strong> again to close Options.</li>
           </ol>
         </div>
         <div class="tabpanel" data-panel="mobile" hidden>
@@ -159,6 +170,40 @@ PO BOX U53</textarea>
             <li>Open Outlook on your phone → <strong>Settings</strong> → <strong>Signature</strong>.</li>
             <li>Type your name, title and <em>UNE Life</em> — or turn on <strong>Sync signature</strong> if it's offered to use your desktop one.</li>
           </ol>
+        </div>
+        <div class="tabpanel" data-panel="mailboxes" hidden>
+          <p class="lead">If you send from more than one mailbox (for example your own address and a team address like <em>events@une.edu.au</em>), each one can have its own signature.</p>
+
+          <h3>1. Make a signature for each mailbox</h3>
+          <ol>
+            <li>Fill in this form for your own mailbox, click <strong>Copy signature</strong> and add it in Outlook (see the other tabs). Name it something clear, like <em>UNE Life – Personal</em>.</li>
+            <li>Come back here, change the <strong>UNE email address</strong> (and the position title or phone, if they're different for that mailbox) and click <strong>Copy signature</strong> again.</li>
+            <li>In Outlook's Signatures screen, click <strong>+ New signature</strong> (or <strong>New</strong>), name it after the mailbox, e.g. <em>UNE Life – Events</em>, and paste.</li>
+          </ol>
+
+          <h3>2. Choose which signature each mailbox uses</h3>
+          <p class="sub">New Outlook / Outlook on the web</p>
+          <ol>
+            <li>Go to the <strong>three dots (&hellip;)</strong> top right → <strong>Settings</strong> → <strong>Account</strong> → <strong>Signatures</strong>.</li>
+            <li>Use the <strong>Email account</strong> drop-down at the top to pick a mailbox.</li>
+            <li>Under <strong>Select default signatures</strong>, choose that mailbox's signature for <strong>new messages</strong> and <strong>replies/forwards</strong>, then click <strong>Save</strong>.</li>
+            <li>Pick the next mailbox from the <strong>Email account</strong> drop-down and repeat.</li>
+          </ol>
+          <p class="sub">Classic Outlook</p>
+          <ol>
+            <li><strong>File</strong> → <strong>Options</strong> → <strong>Mail</strong> → <strong>Signatures…</strong></li>
+            <li>Under <strong>Choose default signature</strong>, pick a mailbox in the <strong>E-mail account</strong> drop-down.</li>
+            <li>Choose its signature for <strong>New messages</strong> and <strong>Replies/forwards</strong>, then pick the next mailbox and repeat. Click <strong>OK</strong> when done.</li>
+          </ol>
+
+          <h3>3. If a team mailbox isn't in the drop-down</h3>
+          <p>Shared mailboxes that were added as a folder (rather than as a separate account) don't get their own default signature. Insert it by hand instead:</p>
+          <ol>
+            <li>Start a new email and set the <strong>From</strong> field to the team mailbox. If you can't see <em>From</em>, turn it on under <strong>Options</strong> → <strong>Show From</strong>.</li>
+            <li>Delete your personal signature from the email if it was added automatically.</li>
+            <li>Click <strong>Insert</strong> → <strong>Signature</strong> (in Classic Outlook: <strong>Message</strong> → <strong>Signature</strong>) and choose the team mailbox's signature.</li>
+          </ol>
+          <p class="note">Want the team mailbox in the drop-down so its signature is automatic? Ask the UNE Life IT team to add it to your Outlook as a separate account.</p>
         </div>
       </div>
     </section>

@@ -81,6 +81,15 @@
 .ulsb kbd { font-family: inherit !important; font-size: 12px !important; background: var(--bg) !important; border: 1px solid var(--line) !important; border-bottom-width: 2px !important; border-radius: 4px !important; padding: 0 5px !important; }
 .ulsb .footer { background: var(--charcoal) !important; color: #c9cfc2 !important; font-size: 13px !important; padding: 20px 0 !important; border-top: 4px solid var(--green) !important; }
 .ulsb .footer p { margin: 0 !important; }
+.ulsb .tabpanel h3 { margin: 22px 0 4px !important; font-size: 16px !important; color: var(--green-dark) !important; }
+.ulsb .tabpanel h3:first-of-type { margin-top: 16px !important; }
+.ulsb .tabpanel ol { margin-top: 10px !important; }
+.ulsb .tabpanel p { margin: 10px 0 0 !important; }
+.ulsb .tabpanel .lead { margin-top: 14px !important; }
+.ulsb .tabpanel .sub { margin: 12px 0 0 !important; font-weight: 700 !important; font-size: 14px !important; }
+.ulsb .tabpanel .sub + ol { margin-top: 4px !important; }
+.ulsb .note { display: block !important; margin-top: 6px !important; padding: 8px 12px !important; background: var(--green-tint) !important; border-left: 3px solid var(--green) !important; border-radius: 0 6px 6px 0 !important; font-size: 13.5px !important; color: #2f3a22 !important; }
+.ulsb p.note { margin-top: 14px !important; }
 
 .ulsb h1, .ulsb h2, .ulsb p:not([style]), .ulsb ol, .ulsb li, .ulsb label, .ulsb button, .ulsb input, .ulsb textarea, .ulsb summary { font-family: inherit !important; letter-spacing: normal !important; text-transform: none !important; }
 .ulsb h1, .ulsb h2 { color: inherit !important; font-weight: 700 !important; }

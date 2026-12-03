@@ -113,3 +113,14 @@ kbd { font-family: inherit; font-size: 12px; background: var(--bg); border: 1px 
 
 .footer { background: var(--charcoal); color: #c9cfc2; font-size: 13px; padding: 20px 0; border-top: 4px solid var(--green); }
 .footer p { margin: 0; }
+
+/* ---------- instruction extras ---------- */
+.tabpanel h3 { margin: 22px 0 4px; font-size: 16px; color: var(--green-dark); }
+.tabpanel h3:first-of-type { margin-top: 16px; }
+.tabpanel ol { margin-top: 10px; }
+.tabpanel p { margin: 10px 0 0; }
+.tabpanel .lead { margin-top: 14px; }
+.tabpanel .sub { margin: 12px 0 0; font-weight: 700; font-size: 14px; }
+.tabpanel .sub + ol { margin-top: 4px; }
+.note { display: block; margin-top: 6px; padding: 8px 12px; background: var(--green-tint); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; font-size: 13.5px; color: #2f3a22; }
+p.note { margin-top: 14px; }
