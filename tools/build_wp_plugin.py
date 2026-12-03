@@ -15,17 +15,19 @@ OUT = ROOT / "dist" / SLUG
 SCOPE = ".ulsb"
 
 
-def scope_selector(sel: str) -> str:
+def scope_selector(sel: str, scope: str = SCOPE) -> str:
     sel = sel.strip()
     if sel in (":root", "body"):
-        return SCOPE
+        return scope
     if sel == "*":
-        return f"{SCOPE}, {SCOPE} *"
-    return f"{SCOPE} {sel}"
+        return f"{scope}, {scope} *"
+    if sel.startswith("&"):  # "&.foo" targets the scope element itself
+        return scope + sel[1:]
+    return f"{scope} {sel}"
 
 
-def scope_css(css: str) -> str:
-    """Prefix every selector with .ulsb so the theme and the builder don't clash."""
+def scope_css(css: str, scope: str = SCOPE) -> str:
+    """Prefix every selector with the scope class so the theme and the plugin don't clash."""
     out, i = [], 0
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     while i < len(css):
@@ -43,7 +45,7 @@ def scope_css(css: str) -> str:
                 elif css[j] == "}":
                     depth -= 1
                 j += 1
-            out.append(f"{head} {{\n{scope_css(css[brace + 1:j - 1])}}}\n")
+            out.append(f"{head} {{\n{scope_css(css[brace + 1:j - 1], scope)}}}\n")
             i = j
             continue
         end = css.find("}", brace)
@@ -51,7 +53,7 @@ def scope_css(css: str) -> str:
         # !important on every declaration so even aggressive theme rules can't override the builder.
         decls = [d.strip() for d in body.split(";") if d.strip()]
         body = "; ".join(d if d.endswith("!important") else d + " !important" for d in decls) + ";"
-        sels = ", ".join(scope_selector(s) for s in head.split(","))
+        sels = ", ".join(scope_selector(s, scope) for s in head.split(","))
         out.append(f"{sels} {{ {body} }}\n")
         i = end + 1
     return "".join(out)

@@ -29,3 +29,16 @@ Its styles are scoped to `.ulsb` so the site theme doesn't change the builder (o
 After changing `index.html`, `styles.css` or `app.js`, rebuild the plugin with:
 
     python3 tools/build_wp_plugin.py
+
+## UNE Life Job Board plugin
+
+`dist/unelife-job-board.zip` is a WordPress plugin for posting UNE Life vacancies.
+Source: `wordpress-plugins/unelife-job-board/`. Edit styles in `src/board.css`, then rebuild with:
+
+    python3 tools/build_job_board.py
+
+**Set up:** install and activate the zip, create a page (e.g. *Jobs*) containing `[unelife_jobs]`,
+then choose that page and a default application email under **Jobs → Settings**.
+**Jobs → How to use** inside WordPress has step-by-step instructions for staff.
+
+Shortcode options: `area="the-bistro"`, `type="casual"`, `limit="3"`, `filters="no"`, `show_closed="yes"`.
