@@ -50,4 +50,68 @@
       });
     }
   });
+
+  /* ---------- "Apply by email" popup ---------- */
+  var lastTrigger = null;
+
+  document.querySelectorAll("[data-ulj-dialog]").forEach(function (trigger) {
+    var dialog = document.getElementById(trigger.getAttribute("data-ulj-dialog"));
+    if (!dialog || typeof dialog.showModal !== "function") return; // old browsers: the link jumps to "How to apply"
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault();
+      lastTrigger = trigger;
+      dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll(".ulj-dialog").forEach(function (dialog) {
+    dialog.addEventListener("click", function (e) {
+      // Close on the ✕ / Done buttons, or a click on the dimmed backdrop.
+      if (e.target === dialog || e.target.closest("[data-ulj-close]")) dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      if (lastTrigger) lastTrigger.focus();
+    });
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      (document.querySelector(".ulj-dialog[open]") || document.body).appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      ta.remove();
+      if (ok) { resolve(); } else { reject(); }
+    });
+  }
+
+  document.querySelectorAll("[data-ulj-copy]").forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-ulj-copy")).then(function () {
+        btn.textContent = btn.getAttribute("data-done") + " ✓";
+        btn.classList.add("is-copied");
+        setTimeout(function () {
+          btn.textContent = label;
+          btn.classList.remove("is-copied");
+        }, 2000);
+      }, function () {
+        // Copy blocked: select the text so the visitor can copy it themselves.
+        var value = btn.parentNode.querySelector(".ulj-copyrow__value");
+        var range = document.createRange();
+        range.selectNodeContents(value);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      });
+    });
+  });
 })();

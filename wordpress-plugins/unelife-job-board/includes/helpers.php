@@ -19,6 +19,7 @@ function ulj_fields() {
 		'closing_date'  => array( __( 'Applications close', 'unelife-job-board' ), 'date', __( 'The job is hidden from the board after 11:59 pm on this day. Leave empty to keep it open until you remove it.', 'unelife-job-board' ) ),
 		'apply_url'     => array( __( 'Apply online link', 'unelife-job-board' ), 'url', __( 'Link to an online application form (e.g. Microsoft Forms). Takes priority over the email below.', 'unelife-job-board' ) ),
 		'apply_email'   => array( __( 'Apply by email', 'unelife-job-board' ), 'email', __( 'Where applications should be emailed. Leave empty to use the default from Jobs → Settings.', 'unelife-job-board' ) ),
+		'apply_to'      => array( __( 'Address applications to', 'unelife-job-board' ), 'text', __( 'Name and title applicants should address their application to, e.g. Sam Taylor, Café Life Manager. Leave empty to use the contact name below.', 'unelife-job-board' ) ),
 		'pd_url'        => array( __( 'Position description', 'unelife-job-board' ), 'file', __( 'Upload or choose a PDF from the Media Library.', 'unelife-job-board' ) ),
 		'contact_name'  => array( __( 'Contact name', 'unelife-job-board' ), 'text', __( 'Person applicants can ask about the role.', 'unelife-job-board' ) ),
 		'contact_email' => array( __( 'Contact email', 'unelife-job-board' ), 'email', '' ),
@@ -90,17 +91,30 @@ function ulj_settings() {
 }
 
 /**
- * Where the Apply button should go: [href, label], or null when no method is set.
+ * How to apply for a job, or null when no method is set.
+ *
+ * Returns [ 'type' => 'url'|'email', 'href' => link (url only), 'email', 'to', 'subject', 'label' ].
  */
 function ulj_apply_target( $post_id ) {
 	$job = ulj_get_job( $post_id );
 	if ( $job['apply_url'] ) {
-		return array( $job['apply_url'], __( 'Apply online', 'unelife-job-board' ) );
+		return array(
+			'type'  => 'url',
+			'href'  => $job['apply_url'],
+			'label' => __( 'Apply online', 'unelife-job-board' ),
+		);
 	}
 	$email = $job['apply_email'] ? $job['apply_email'] : ulj_settings()['default_email'];
 	if ( $email && is_email( $email ) ) {
-		$subject = rawurlencode( sprintf( 'Application: %s', get_the_title( $post_id ) ) );
-		return array( 'mailto:' . $email . '?subject=' . $subject, __( 'Apply by email', 'unelife-job-board' ) );
+		$to = $job['apply_to'] ? $job['apply_to'] : $job['contact_name'];
+		return array(
+			'type'    => 'email',
+			'email'   => $email,
+			'to'      => $to ? $to : __( 'The Hiring Manager', 'unelife-job-board' ),
+			/* translators: %s: job title */
+			'subject' => sprintf( __( 'Application: %s', 'unelife-job-board' ), get_the_title( $post_id ) ),
+			'label'   => __( 'Apply by email', 'unelife-job-board' ),
+		);
 	}
 	return null;
 }

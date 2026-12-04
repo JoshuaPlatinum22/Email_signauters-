@@ -98,3 +98,24 @@ a { color: var(--ulj-green-dark); text-decoration: underline; text-decoration-st
 .ulj-apply .ulj-btn--primary { color: #17230a; }
 .ulj-contact { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15); }
 .ulj-note { margin-top: 18px; font-size: 13.5px; font-style: italic; color: #bfc5b9; }
+
+/* ---------- "Apply by email" popup ---------- */
+.ulj-dialog { border: 0; padding: 0; margin: auto; width: min(540px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border-radius: 16px; background: #fff; color: var(--ulj-ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); font-family: "Segoe UI", Arial, Helvetica, sans-serif; text-align: left; }
+.ulj-dialog::backdrop { background: rgba(20,24,18,.6); }
+.ulj-dialog__inner { position: relative; padding: 26px 26px 22px; border-top: 6px solid var(--ulj-green); }
+.ulj-dialog h2 { font-size: 23px; font-weight: 700; margin: 0 36px 6px 0; color: var(--ulj-ink); }
+.ulj-dialog__lead { color: var(--ulj-muted); font-size: 15px; margin: 0 0 16px; }
+.ulj-dialog__close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; font-family: inherit; font-size: 24px; line-height: 1; padding: 0; border: 0; border-radius: 50%; background: #f0f1ee; color: var(--ulj-ink); cursor: pointer; }
+.ulj-dialog__close:hover { background: #e3e6df; }
+.ulj-dialog__close:focus-visible, .ulj-copy:focus-visible { outline: 3px solid rgba(146,189,62,.6); outline-offset: 2px; }
+.ulj-copylist { margin: 0; padding: 0; display: grid; gap: 10px; }
+.ulj-copyrow { margin: 0; padding: 12px 14px; background: #f5f6f2; border: 1px solid var(--ulj-line); border-radius: 12px; }
+.ulj-copyrow dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ulj-muted); margin: 0 0 4px; }
+.ulj-copyrow dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.ulj-copyrow__value { min-width: 0; font-size: 16.5px; font-weight: 700; color: var(--ulj-ink); overflow-wrap: break-word; user-select: all; }
+.ulj-copy { flex: none; font-family: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.2; padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--ulj-line); background: #fff; color: var(--ulj-ink); cursor: pointer; text-transform: none; letter-spacing: normal; }
+.ulj-copy:hover { border-color: var(--ulj-green); }
+.ulj-copy.is-copied { background: var(--ulj-green); border-color: var(--ulj-green); color: #17230a; }
+.ulj-dialog__include { font-size: 15px; margin: 16px 0 0; color: #3b403d; }
+.ulj-dialog__closing { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; margin: 10px 0 0; color: var(--ulj-warn); }
+.ulj-dialog .ulj-actions { justify-content: flex-end; }

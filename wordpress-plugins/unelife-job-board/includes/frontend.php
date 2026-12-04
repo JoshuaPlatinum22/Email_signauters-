@@ -309,12 +309,13 @@ function ulj_single_content( $content ) {
 	if ( $open ) {
 		$target = ulj_apply_target( $id );
 		if ( $target ) {
-			if ( 0 === strpos( $target[0], 'mailto:' ) ) {
-				$email   = substr( strtok( $target[0], '?' ), 7 );
+			if ( 'email' === $target['type'] ) {
 				$bottom .= '<p>' . wp_kses_post( sprintf(
-					/* translators: %s: email address */
-					__( 'Email your resume and a short cover letter to %s, quoting the job title in the subject line.', 'unelife-job-board' ),
-					'<a href="' . esc_url( $target[0] ) . '">' . esc_html( $email ) . '</a>'
+					/* translators: 1: email address, 2: person to address it to, 3: subject line */
+					__( 'Email your resume and a short cover letter to %1$s, addressed to %2$s, with the subject line &ldquo;%3$s&rdquo;.', 'unelife-job-board' ),
+					'<strong>' . esc_html( $target['email'] ) . '</strong>',
+					'<strong>' . esc_html( $target['to'] ) . '</strong>',
+					esc_html( $target['subject'] )
 				) ) . '</p>';
 			} else {
 				$bottom .= '<p>' . esc_html__( 'Apply online using the button below.', 'unelife-job-board' ) . '</p>';
@@ -351,8 +352,9 @@ function ulj_single_content( $content ) {
 	if ( $note ) {
 		$bottom .= '<p class="ulj-note">' . esc_html( $note ) . '</p>';
 	}
-	$bottom .= '</section></div>';
+	$bottom .= '</section>' . ulj_apply_dialog( $id, $open ) . '</div>';
 
+	wp_enqueue_script( 'ulj-board' );
 	$running = false;
 	return $top . $content . $bottom;
 }
@@ -360,14 +362,52 @@ function ulj_single_content( $content ) {
 function ulj_apply_buttons( $id, $open, $job ) {
 	$out    = '';
 	$target = $open ? ulj_apply_target( $id ) : null;
-	if ( $target ) {
-		$external = 0 !== strpos( $target[0], 'mailto:' );
-		$out     .= '<a class="ulj-btn ulj-btn--primary" href="' . esc_url( $target[0] ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $target[1] ) . '</a>';
+	if ( $target && 'email' === $target['type'] ) {
+		// Opens the "Apply by email" popup. Without JavaScript it jumps to the How to apply section.
+		$out .= '<a class="ulj-btn ulj-btn--primary" href="#ulj-apply-title" data-ulj-dialog="ulj-apply-dialog" aria-haspopup="dialog">' . esc_html( $target['label'] ) . '</a>';
+	} elseif ( $target ) {
+		$out .= '<a class="ulj-btn ulj-btn--primary" href="' . esc_url( $target['href'] ) . '" target="_blank" rel="noopener">' . esc_html( $target['label'] ) . '</a>';
 	}
 	if ( $job['pd_url'] ) {
 		$out .= '<a class="ulj-btn" href="' . esc_url( $job['pd_url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Position description', 'unelife-job-board' ) . '</a>';
 	}
 	return $out ? '<div class="ulj-actions">' . $out . '</div>' : '';
+}
+
+/**
+ * The "Apply by email" popup: who to send to, who to address it to and the subject line, each copyable.
+ */
+function ulj_apply_dialog( $id, $open ) {
+	$target = $open ? ulj_apply_target( $id ) : null;
+	if ( ! $target || 'email' !== $target['type'] ) {
+		return '';
+	}
+	$copy = esc_attr__( 'Copy', 'unelife-job-board' );
+	$done = esc_attr__( 'Copied', 'unelife-job-board' );
+	$row  = function ( $label, $value, $copyable = true ) use ( $copy, $done ) {
+		$btn = $copyable ? '<button type="button" class="ulj-copy" data-ulj-copy="' . esc_attr( $value ) . '" data-done="' . $done . '">' . $copy . '</button>' : '';
+		return '<div class="ulj-copyrow"><dt>' . esc_html( $label ) . '</dt><dd><span class="ulj-copyrow__value">' . esc_html( $value ) . '</span>' . $btn . '</dd></div>';
+	};
+
+	$out  = '<dialog class="ulj-dialog" id="ulj-apply-dialog" aria-labelledby="ulj-dialog-title">';
+	$out .= '<div class="ulj-dialog__inner">';
+	$out .= '<button type="button" class="ulj-dialog__close" data-ulj-close aria-label="' . esc_attr__( 'Close', 'unelife-job-board' ) . '">&times;</button>';
+	$out .= '<h2 id="ulj-dialog-title">' . esc_html__( 'Apply by email', 'unelife-job-board' ) . '</h2>';
+	/* translators: %s: job title */
+	$out .= '<p class="ulj-dialog__lead">' . esc_html( sprintf( __( 'To apply for %s, send an email with these details from your own email account.', 'unelife-job-board' ), get_the_title( $id ) ) ) . '</p>';
+	$out .= '<dl class="ulj-copylist">';
+	$out .= $row( __( 'Send your application to', 'unelife-job-board' ), $target['email'] );
+	$out .= $row( __( 'Address it to', 'unelife-job-board' ), $target['to'] );
+	$out .= $row( __( 'Subject line', 'unelife-job-board' ), $target['subject'] );
+	$out .= '</dl>';
+	$out .= '<p class="ulj-dialog__include"><strong>' . esc_html__( 'Attach:', 'unelife-job-board' ) . '</strong> ' . esc_html__( 'your resume and a short cover letter explaining why you are interested in the role.', 'unelife-job-board' ) . '</p>';
+	if ( ulj_closing_datetime( $id ) ) {
+		/* translators: %s: closing date */
+		$out .= '<p class="ulj-dialog__closing">' . ulj_icon( 'calendar' ) . esc_html( sprintf( __( 'Applications close 11:59 pm, %s.', 'unelife-job-board' ), ulj_format_date( $id ) ) ) . '</p>';
+	}
+	$out .= '<div class="ulj-actions"><button type="button" class="ulj-btn ulj-btn--primary" data-ulj-close>' . esc_html__( 'Done', 'unelife-job-board' ) . '</button></div>';
+	$out .= '</div></dialog>';
+	return $out;
 }
 
 /* ------------------------------------------------------------------ */

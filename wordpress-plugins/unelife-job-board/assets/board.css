@@ -71,4 +71,23 @@
 .ulj .ulj-apply .ulj-btn--primary { color: #17230a !important; }
 .ulj .ulj-contact { margin-top: 22px !important; padding-top: 18px !important; border-top: 1px solid rgba(255,255,255,.15) !important; }
 .ulj .ulj-note { margin-top: 18px !important; font-size: 13.5px !important; font-style: italic !important; color: #bfc5b9 !important; }
+.ulj .ulj-dialog { border: 0 !important; padding: 0 !important; margin: auto !important; width: min(540px, calc(100vw - 32px)) !important; max-height: calc(100vh - 32px) !important; overflow: auto !important; border-radius: 16px !important; background: #fff !important; color: var(--ulj-ink) !important; box-shadow: 0 20px 60px rgba(0,0,0,.35) !important; font-family: "Segoe UI", Arial, Helvetica, sans-serif !important; text-align: left !important; }
+.ulj .ulj-dialog::backdrop { background: rgba(20,24,18,.6) !important; }
+.ulj .ulj-dialog__inner { position: relative !important; padding: 26px 26px 22px !important; border-top: 6px solid var(--ulj-green) !important; }
+.ulj .ulj-dialog h2 { font-size: 23px !important; font-weight: 700 !important; margin: 0 36px 6px 0 !important; color: var(--ulj-ink) !important; }
+.ulj .ulj-dialog__lead { color: var(--ulj-muted) !important; font-size: 15px !important; margin: 0 0 16px !important; }
+.ulj .ulj-dialog__close { position: absolute !important; top: 14px !important; right: 14px !important; width: 36px !important; height: 36px !important; display: grid !important; place-items: center !important; font-family: inherit !important; font-size: 24px !important; line-height: 1 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: #f0f1ee !important; color: var(--ulj-ink) !important; cursor: pointer !important; }
+.ulj .ulj-dialog__close:hover { background: #e3e6df !important; }
+.ulj .ulj-dialog__close:focus-visible, .ulj .ulj-copy:focus-visible { outline: 3px solid rgba(146,189,62,.6) !important; outline-offset: 2px !important; }
+.ulj .ulj-copylist { margin: 0 !important; padding: 0 !important; display: grid !important; gap: 10px !important; }
+.ulj .ulj-copyrow { margin: 0 !important; padding: 12px 14px !important; background: #f5f6f2 !important; border: 1px solid var(--ulj-line) !important; border-radius: 12px !important; }
+.ulj .ulj-copyrow dt { font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .06em !important; color: var(--ulj-muted) !important; margin: 0 0 4px !important; }
+.ulj .ulj-copyrow dd { margin: 0 !important; display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 8px 12px !important; }
+.ulj .ulj-copyrow__value { min-width: 0 !important; font-size: 16.5px !important; font-weight: 700 !important; color: var(--ulj-ink) !important; overflow-wrap: break-word !important; user-select: all !important; }
+.ulj .ulj-copy { flex: none !important; font-family: inherit !important; font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.2 !important; padding: 7px 14px !important; border-radius: 8px !important; border: 1.5px solid var(--ulj-line) !important; background: #fff !important; color: var(--ulj-ink) !important; cursor: pointer !important; text-transform: none !important; letter-spacing: normal !important; }
+.ulj .ulj-copy:hover { border-color: var(--ulj-green) !important; }
+.ulj .ulj-copy.is-copied { background: var(--ulj-green) !important; border-color: var(--ulj-green) !important; color: #17230a !important; }
+.ulj .ulj-dialog__include { font-size: 15px !important; margin: 16px 0 0 !important; color: #3b403d !important; }
+.ulj .ulj-dialog__closing { display: flex !important; align-items: center !important; gap: 6px !important; font-size: 14.5px !important; font-weight: 600 !important; margin: 10px 0 0 !important; color: var(--ulj-warn) !important; }
+.ulj .ulj-dialog .ulj-actions { justify-content: flex-end !important; }
 
