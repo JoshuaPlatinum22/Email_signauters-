@@ -90,7 +90,9 @@
 .ulj .ulj-dialog__include { font-size: 15px !important; margin: 16px 0 0 !important; color: #3b403d !important; }
 .ulj .ulj-dialog__closing { display: flex !important; align-items: center !important; gap: 6px !important; font-size: 14.5px !important; font-weight: 600 !important; margin: 10px 0 0 !important; color: var(--ulj-warn) !important; }
 .ulj .ulj-dialog .ulj-actions { justify-content: flex-end !important; }
-.ulj.ulj-submit { margin: 0 0 32px !important; max-width: 860px !important; }
+.ulj.ulj-submit { margin: 0 auto 32px !important; max-width: 860px !important; width: 100% !important; }
+.ulj .ulj-form:has(input[name="ulj_mode"][value="upload"]:checked) [data-ulj-mode="template"] { display: none !important; }
+.ulj .ulj-form:has(input[name="ulj_mode"][value="template"]:checked) [data-ulj-mode="upload"] { display: none !important; }
 .ulj .ulj-form { margin: 0 !important; }
 .ulj .ulj-step { margin: 0 0 18px !important; padding: 20px 22px 22px !important; border: 1px solid var(--ulj-line) !important; border-radius: 14px !important; background: #fff !important; min-width: 0 !important; }
 .ulj .ulj-step[hidden] { display: none !important; }

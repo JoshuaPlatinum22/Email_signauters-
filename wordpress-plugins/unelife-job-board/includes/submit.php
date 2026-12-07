@@ -431,8 +431,7 @@ function ulj_render_submit_form() {
 	$out .= '</div></fieldset>';
 
 	// Step 3a: the template.
-	$hidden = 'template' === $mode ? '' : ' hidden disabled';
-	$out .= '<fieldset class="ulj-step" data-ulj-mode="template"' . $hidden . '><legend><span class="ulj-step__n">3</span>' . esc_html__( 'Job details', 'unelife-job-board' ) . '</legend><div class="ulj-grid ulj-grid--3">';
+	$out .= '<fieldset class="ulj-step" data-ulj-mode="template"><legend><span class="ulj-step__n">3</span>' . esc_html__( 'Job details', 'unelife-job-board' ) . '</legend><div class="ulj-grid ulj-grid--3">';
 	$out .= ulj_form_field( 'pay', $val( 'pay' ), array( 'placeholder' => __( 'e.g. $31.20/hr + super', 'unelife-job-board' ) ) );
 	$out .= ulj_form_field( 'hours', $val( 'hours' ), array( 'placeholder' => __( 'e.g. 15–20 hrs per week', 'unelife-job-board' ) ) );
 	$out .= ulj_form_field( 'start_date', $val( 'start_date' ), array( 'placeholder' => __( 'e.g. ASAP', 'unelife-job-board' ) ) );
@@ -445,9 +444,8 @@ function ulj_render_submit_form() {
 	$out .= '</div></fieldset>';
 
 	// Step 3b: the upload.
-	$hidden = 'upload' === $mode ? '' : ' hidden disabled';
-	$out .= '<fieldset class="ulj-step" data-ulj-mode="upload"' . $hidden . '><legend><span class="ulj-step__n">3</span>' . esc_html__( 'Upload the job advert', 'unelife-job-board' ) . '</legend>';
-	$out .= '<div class="ulj-f ulj-f--wide"><label for="ulj_advert">' . esc_html__( 'Job advert', 'unelife-job-board' ) . ' <span class="ulj-req" aria-hidden="true">*</span></label><input type="file" id="ulj_advert" name="ulj_advert" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required><small>' . esc_html__( 'PDF, Word, JPG or PNG, up to 10 MB. PDF works best for applicants.', 'unelife-job-board' ) . '</small></div>';
+	$out .= '<fieldset class="ulj-step" data-ulj-mode="upload"><legend><span class="ulj-step__n">3</span>' . esc_html__( 'Upload the job advert', 'unelife-job-board' ) . '</legend>';
+	$out .= '<div class="ulj-f ulj-f--wide"><label for="ulj_advert">' . esc_html__( 'Job advert', 'unelife-job-board' ) . ' <span class="ulj-req" aria-hidden="true">*</span></label><input type="file" id="ulj_advert" name="ulj_advert" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><small>' . esc_html__( 'PDF, Word, JPG or PNG, up to 10 MB. PDF works best for applicants.', 'unelife-job-board' ) . '</small></div>';
 	$out .= '</fieldset>';
 
 	// Step 4: applying.
@@ -471,7 +469,7 @@ function ulj_render_submit_form() {
 	$out .= '</div></fieldset>';
 
 	$out .= '<div class="ulj-actions ulj-form__submit"><button type="submit" class="ulj-btn ulj-btn--primary ulj-btn--big" data-busy="' . esc_attr__( 'Sending…', 'unelife-job-board' ) . '">' . esc_html__( 'Send for review', 'unelife-job-board' ) . '</button><span>' . esc_html__( 'The job is checked before it goes on the website.', 'unelife-job-board' ) . '</span></div>';
-	$out .= '</form></div>';
+	$out .= '</form>' . ulj_submit_inline_script() . '</div>';
 	return $out;
 }
 
@@ -488,7 +486,6 @@ function ulj_form_field( $key, $value, $opts = array() ) {
 		$attrs = ' required';
 		$req   = ' <span class="ulj-req" aria-hidden="true">*</span>';
 	} elseif ( 'template' === $required ) {
-		$attrs = ' required';
 		$req   = ' <span class="ulj-req" aria-hidden="true">*</span>';
 	}
 	if ( ! empty( $opts['placeholder'] ) ) {
@@ -520,4 +517,18 @@ function ulj_form_select( $key, $taxonomy, $label, $selected ) {
 		}
 	}
 	return $html . '</select></div>';
+}
+
+/**
+ * The template/upload switch, printed with the form so it works even when a theme, cache or
+ * optimisation plugin blocks or delays the plugin's script file. CSS (:has) also does the switch.
+ */
+function ulj_submit_inline_script() {
+	return '<script>(function(){var f=document.currentScript&&document.currentScript.previousElementSibling;if(!f||!f.classList.contains("ulj-form")||f.uljReady)return;f.uljReady=1;'
+		. 'var r=f.querySelectorAll(\'input[name="ulj_mode"]\'),p=f.querySelectorAll("[data-ulj-mode]");'
+		. 'function s(){var m="template";r.forEach(function(x){if(x.checked)m=x.value;});p.forEach(function(x){var on=x.getAttribute("data-ulj-mode")===m;x.style.display=on?"":"none";x.disabled=!on;});}'
+		. 'r.forEach(function(x){x.addEventListener("change",s);x.addEventListener("click",s);});s();'
+		. 'f.addEventListener("submit",function(){var b=f.querySelector(\'button[type="submit"]\');if(b){setTimeout(function(){b.disabled=true;b.textContent=b.getAttribute("data-busy")||b.textContent;},0);}});'
+		. 'var e=f.parentNode.querySelector(".ulj-errors");if(e){e.focus();}'
+		. '})();</script>';
 }

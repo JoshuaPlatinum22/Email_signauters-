@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       UNE Life Job Board
  * Description:       Post and manage UNE Life job vacancies. Show the board with [unelife_jobs] and let staff send in jobs with [unelife_job_submit].
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            UNE Life IT
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ULJ_VERSION', '1.1.0' );
+define( 'ULJ_VERSION', '1.1.1' );
 define( 'ULJ_FILE', __FILE__ );
 define( 'ULJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ULJ_URL', plugin_dir_url( __FILE__ ) );

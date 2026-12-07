@@ -121,7 +121,10 @@ a { color: var(--ulj-green-dark); text-decoration: underline; text-decoration-st
 .ulj-dialog .ulj-actions { justify-content: flex-end; }
 
 /* ---------- Staff "send in a job" form ---------- */
-&.ulj-submit { margin: 0 0 32px; max-width: 860px; }
+&.ulj-submit { margin: 0 auto 32px; max-width: 860px; width: 100%; }
+/* Show only the chosen option's section (the inline script does the same for older browsers). */
+.ulj-form:has(input[name="ulj_mode"][value="upload"]:checked) [data-ulj-mode="template"] { display: none; }
+.ulj-form:has(input[name="ulj_mode"][value="template"]:checked) [data-ulj-mode="upload"] { display: none; }
 .ulj-form { margin: 0; }
 .ulj-step { margin: 0 0 18px; padding: 20px 22px 22px; border: 1px solid var(--ulj-line); border-radius: 14px; background: #fff; min-width: 0; }
 .ulj-step[hidden] { display: none; }
