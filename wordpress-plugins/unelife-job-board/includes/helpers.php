@@ -21,6 +21,7 @@ function ulj_fields() {
 		'apply_email'   => array( __( 'Apply by email', 'unelife-job-board' ), 'email', __( 'Where applications should be emailed. Leave empty to use the default from Jobs → Settings.', 'unelife-job-board' ) ),
 		'apply_to'      => array( __( 'Address applications to', 'unelife-job-board' ), 'text', __( 'Name and title applicants should address their application to, e.g. Sam Taylor, Café Life Manager. Leave empty to use the contact name below.', 'unelife-job-board' ) ),
 		'pd_url'        => array( __( 'Position description', 'unelife-job-board' ), 'file', __( 'Upload or choose a PDF from the Media Library.', 'unelife-job-board' ) ),
+		'advert_url'    => array( __( 'Job advert', 'unelife-job-board' ), 'file', __( 'A finished advert (PDF, Word or image). Shown as a "View job advert" button on the job page.', 'unelife-job-board' ) ),
 		'contact_name'  => array( __( 'Contact name', 'unelife-job-board' ), 'text', __( 'Person applicants can ask about the role.', 'unelife-job-board' ) ),
 		'contact_email' => array( __( 'Contact email', 'unelife-job-board' ), 'email', '' ),
 		'contact_phone' => array( __( 'Contact phone', 'unelife-job-board' ), 'text', '' ),
@@ -78,6 +79,34 @@ function ulj_format_date( $post_id ) {
 }
 
 /**
+ * Clean one submitted field value according to its type from ulj_fields().
+ */
+function ulj_sanitize_field( $type, $raw ) {
+	$raw = is_string( $raw ) ? $raw : '';
+	switch ( $type ) {
+		case 'checkbox':
+			return $raw ? '1' : '';
+		case 'url':
+		case 'file':
+			return esc_url_raw( trim( $raw ) );
+		case 'email':
+			return sanitize_email( $raw );
+		case 'date':
+			return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw ) ? $raw : '';
+		default:
+			return sanitize_text_field( $raw );
+	}
+}
+
+/**
+ * Where "new job submitted" emails go.
+ */
+function ulj_notify_email() {
+	$email = ulj_settings()['notify_email'];
+	return ( $email && is_email( $email ) ) ? $email : get_option( 'admin_email' );
+}
+
+/**
  * Plugin settings, merged with defaults.
  */
 function ulj_settings() {
@@ -86,6 +115,8 @@ function ulj_settings() {
 		'default_email' => '',
 		'footer_note'   => __( 'UNE Life is an equal opportunity employer. We welcome applications from Aboriginal and Torres Strait Islander people, people with disability, and people of all backgrounds, genders and ages.', 'unelife-job-board' ),
 		'empty_message' => __( 'There are no vacancies right now. Please check back soon.', 'unelife-job-board' ),
+		'notify_email'  => '',
+		'submit_code'   => '',
 	);
 	return wp_parse_args( (array) get_option( 'ulj_settings', array() ), $defaults );
 }

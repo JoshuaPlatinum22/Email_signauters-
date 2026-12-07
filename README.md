@@ -42,3 +42,12 @@ then choose that page and a default application email under **Jobs → Settings*
 **Jobs → How to use** inside WordPress has step-by-step instructions for staff.
 
 Shortcode options: `area="the-bistro"`, `type="casual"`, `limit="3"`, `filters="no"`, `show_closed="yes"`.
+
+**Staff job submissions:** put `[unelife_job_submit]` on a page (e.g. *Submit a job*). Staff either
+fill out the template on the page or upload a finished advert (PDF, Word, JPG or PNG, up to 10 MB).
+Each submission is saved as a **Pending** job and an email goes to the address set under
+**Jobs → Settings** (or the site admin email). Logged-in staff can always submit; set a **staff passcode**
+in Settings to let staff without a website login submit too. The page links to a Word version of the
+template (`assets/job-advert-template.docx`), made with:
+
+    python3 tools/make_advert_template.py

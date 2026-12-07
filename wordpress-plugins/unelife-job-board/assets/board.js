@@ -114,4 +114,33 @@
       });
     });
   });
+
+  /* ---------- Staff "send in a job" form ---------- */
+  document.querySelectorAll(".ulj-form").forEach(function (form) {
+    var radios = form.querySelectorAll('input[name="ulj_mode"]');
+    var parts = form.querySelectorAll("[data-ulj-mode]");
+
+    function sync() {
+      var mode = "template";
+      radios.forEach(function (r) { if (r.checked) mode = r.value; });
+      parts.forEach(function (part) {
+        var on = part.getAttribute("data-ulj-mode") === mode;
+        part.hidden = !on;
+        part.disabled = !on; // hidden boxes are not required or sent
+      });
+    }
+    radios.forEach(function (r) { r.addEventListener("change", sync); });
+    sync();
+
+    form.addEventListener("submit", function () {
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = btn.getAttribute("data-busy") || "Sending…";
+      }
+    });
+  });
+
+  var errors = document.querySelector(".ulj-errors");
+  if (errors) errors.focus();
 })();

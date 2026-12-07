@@ -371,6 +371,9 @@ function ulj_apply_buttons( $id, $open, $job ) {
 	if ( $job['pd_url'] ) {
 		$out .= '<a class="ulj-btn" href="' . esc_url( $job['pd_url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Position description', 'unelife-job-board' ) . '</a>';
 	}
+	if ( $job['advert_url'] ) {
+		$out .= '<a class="ulj-btn" href="' . esc_url( $job['advert_url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'View job advert', 'unelife-job-board' ) . '</a>';
+	}
 	return $out ? '<div class="ulj-actions">' . $out . '</div>' : '';
 }
 

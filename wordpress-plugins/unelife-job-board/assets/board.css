@@ -90,4 +90,54 @@
 .ulj .ulj-dialog__include { font-size: 15px !important; margin: 16px 0 0 !important; color: #3b403d !important; }
 .ulj .ulj-dialog__closing { display: flex !important; align-items: center !important; gap: 6px !important; font-size: 14.5px !important; font-weight: 600 !important; margin: 10px 0 0 !important; color: var(--ulj-warn) !important; }
 .ulj .ulj-dialog .ulj-actions { justify-content: flex-end !important; }
+.ulj.ulj-submit { margin: 0 0 32px !important; max-width: 860px !important; }
+.ulj .ulj-form { margin: 0 !important; }
+.ulj .ulj-step { margin: 0 0 18px !important; padding: 20px 22px 22px !important; border: 1px solid var(--ulj-line) !important; border-radius: 14px !important; background: #fff !important; min-width: 0 !important; }
+.ulj .ulj-step[hidden] { display: none !important; }
+.ulj .ulj-step legend { display: flex !important; align-items: center !important; gap: 10px !important; float: left !important; width: 100% !important; margin: 0 0 16px !important; padding: 0 !important; font-size: 19px !important; font-weight: 700 !important; color: var(--ulj-ink) !important; }
+.ulj .ulj-step legend + * { clear: both !important; }
+.ulj .ulj-step__n { flex: none !important; display: inline-grid !important; place-items: center !important; width: 30px !important; height: 30px !important; border-radius: 50% !important; background: var(--ulj-green) !important; color: #17230a !important; font-size: 15px !important; font-weight: 800 !important; }
+.ulj .ulj-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px 18px !important; }
+.ulj .ulj-grid + .ulj-grid { margin-top: 16px !important; }
+.ulj .ulj-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.ulj .ulj-f { display: flex !important; flex-direction: column !important; gap: 5px !important; min-width: 0 !important; margin: 0 !important; }
+.ulj .ulj-f--wide { grid-column: 1 / -1 !important; }
+.ulj .ulj-f label { font-size: 14.5px !important; font-weight: 700 !important; color: var(--ulj-ink) !important; margin: 0 !important; }
+.ulj .ulj-req { color: #b3261e !important; }
+.ulj .ulj-f input, .ulj .ulj-f select, .ulj .ulj-f textarea { width: 100% !important; font-family: inherit !important; font-size: 15.5px !important; line-height: 1.4 !important; padding: 10px 12px !important; border: 1.5px solid #c9cec3 !important; border-radius: 9px !important; background: #fff !important; color: var(--ulj-ink) !important; margin: 0 !important; box-shadow: none !important; }
+.ulj .ulj-f input, .ulj .ulj-f select { height: 46px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+.ulj .ulj-f input[type="file"] { height: auto !important; padding: 10px !important; background: #f7f8f5 !important; border-style: dashed !important; cursor: pointer !important; }
+.ulj .ulj-f textarea { resize: vertical !important; min-height: 60px !important; }
+.ulj .ulj-f input:focus, .ulj .ulj-f select:focus, .ulj .ulj-f textarea:focus { outline: none !important; border-color: var(--ulj-green) !important; box-shadow: 0 0 0 3px rgba(146,189,62,.35) !important; }
+.ulj .ulj-f small { font-size: 13.5px !important; color: var(--ulj-muted) !important; }
+.ulj .ulj-modes { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+.ulj .ulj-mode { position: relative !important; display: block !important; margin: 0 !important; cursor: pointer !important; }
+.ulj .ulj-mode input { position: absolute !important; top: 18px !important; left: 16px !important; width: 20px !important; height: 20px !important; margin: 0 !important; accent-color: var(--ulj-green-dark) !important; }
+.ulj .ulj-mode__body { display: block !important; height: 100% !important; padding: 14px 16px 14px 46px !important; border: 2px solid var(--ulj-line) !important; border-radius: 12px !important; background: #f7f8f5 !important; transition: border-color .15s, background .15s !important; }
+.ulj .ulj-mode__body strong { display: block !important; font-size: 16.5px !important; color: var(--ulj-ink) !important; margin: 0 0 2px !important; }
+.ulj .ulj-mode__body span { display: block !important; font-size: 14px !important; color: var(--ulj-muted) !important; }
+.ulj .ulj-mode:hover .ulj-mode__body { border-color: #b8d47f !important; }
+.ulj .ulj-mode input:checked + .ulj-mode__body { border-color: var(--ulj-green) !important; background: var(--ulj-green-tint) !important; }
+.ulj .ulj-mode input:focus-visible + .ulj-mode__body { outline: 3px solid rgba(146,189,62,.6) !important; outline-offset: 2px !important; }
+.ulj .ulj-hint { margin: 14px 0 0 !important; font-size: 14.5px !important; color: var(--ulj-muted) !important; }
+.ulj .ulj-hint a { font-weight: 700 !important; }
+.ulj .ulj-form__submit { align-items: center !important; gap: 14px !important; margin-top: 4px !important; }
+.ulj .ulj-form__submit span { font-size: 14px !important; color: var(--ulj-muted) !important; }
+.ulj .ulj-btn--big { font-size: 17px !important; padding: 14px 26px !important; }
+.ulj .ulj-btn:disabled { opacity: .65 !important; cursor: progress !important; }
+.ulj .ulj-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.ulj .ulj-errors { margin: 0 0 18px !important; padding: 16px 20px !important; border-radius: 12px !important; background: #fdecea !important; border: 1px solid #f3b8b3 !important; border-left: 6px solid #b3261e !important; color: #5c1612 !important; outline: none !important; }
+.ulj .ulj-errors h2 { font-size: 18px !important; margin: 0 0 6px !important; color: #5c1612 !important; }
+.ulj .ulj-errors ul { margin: 0 !important; padding: 0 0 0 20px !important; list-style: disc !important; }
+.ulj .ulj-errors li { margin: 2px 0 !important; }
+.ulj .ulj-errors li::before { content: none !important; }
+.ulj .ulj-errors p { margin: 8px 0 0 !important; font-size: 14px !important; }
+.ulj .ulj-done { padding: 26px !important; border-radius: 14px !important; background: var(--ulj-green-tint) !important; border: 1px solid #cfe2a8 !important; border-top: 6px solid var(--ulj-green) !important; }
+.ulj .ulj-done h2 { font-size: 23px !important; margin: 0 0 8px !important; }
+.ulj .ulj-done p { color: #3b403d !important; }
+@media (max-width: 640px) {
+.ulj .ulj-grid, .ulj .ulj-grid--3, .ulj .ulj-modes { grid-template-columns: 1fr !important; }
+.ulj .ulj-step { padding: 16px !important; }
+
+}
 

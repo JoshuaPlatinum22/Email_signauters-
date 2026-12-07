@@ -22,6 +22,16 @@ function ulj_render_details_box( $post ) {
 		$job['location'] = 'Armidale, NSW';
 	}
 
+	$by = get_post_meta( $post->ID, '_ulj_submitted_by', true );
+	if ( is_array( $by ) && ! empty( $by['name'] ) ) {
+		echo '<div class="notice notice-info inline" style="margin:4px 0 14px"><p>';
+		/* translators: 1: name, 2: email, 3: date */
+		echo esc_html( sprintf( __( 'Sent in by %1$s (%2$s) on %3$s using the staff submission form.', 'unelife-job-board' ), $by['name'], $by['email'], wp_date( 'j F Y, g:i a', (int) $by['time'] ) ) );
+		if ( ! empty( $by['notes'] ) ) {
+			echo '<br><strong>' . esc_html__( 'Notes:', 'unelife-job-board' ) . '</strong> ' . esc_html( $by['notes'] );
+		}
+		echo '</p></div>';
+	}
 	echo '<p class="description" style="margin-bottom:12px">' . esc_html__( 'Write the role description in the main editor above. Choose the Area and Job type in the sidebar.', 'unelife-job-board' ) . '</p>';
 	echo '<table class="form-table ulj-fields" role="presentation"><tbody>';
 
@@ -78,25 +88,9 @@ add_action( 'save_post_ulj_job', function ( $post_id ) {
 	}
 
 	foreach ( ulj_fields() as $key => $field ) {
-		$type = $field[1];
-		$raw  = isset( $_POST[ 'ulj_' . $key ] ) ? wp_unslash( $_POST[ 'ulj_' . $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitised per type below.
-		switch ( $type ) {
-			case 'checkbox':
-				$value = $raw ? '1' : '';
-				break;
-			case 'url':
-			case 'file':
-				$value = esc_url_raw( trim( $raw ) );
-				break;
-			case 'email':
-				$value = sanitize_email( $raw );
-				break;
-			case 'date':
-				$value = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw ) ? $raw : '';
-				break;
-			default:
-				$value = sanitize_text_field( $raw );
-		}
+		$type  = $field[1];
+		$raw   = isset( $_POST[ 'ulj_' . $key ] ) ? wp_unslash( $_POST[ 'ulj_' . $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitised per type below.
+		$value = ulj_sanitize_field( $type, $raw );
 		if ( '' === $value ) {
 			delete_post_meta( $post_id, '_ulj_' . $key );
 		} else {
@@ -123,6 +117,23 @@ add_action( 'admin_notices', function () {
 	global $post;
 	if ( $post && 'auto-draft' !== $post->post_status && ! ulj_apply_target( $post->ID ) ) {
 		echo '<div class="notice notice-warning"><p>' . esc_html__( 'This job has no application method, so no Apply button will show. Add an "Apply online link" or "Apply by email" below, or set a default email under Jobs → Settings.', 'unelife-job-board' ) . '</p></div>';
+	}
+} );
+
+/* Tell editors when staff have sent in jobs that need checking. */
+add_action( 'admin_notices', function () {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-ulj_job' !== $screen->id || ! current_user_can( 'publish_posts' ) ) {
+		return;
+	}
+	$pending = (int) wp_count_posts( 'ulj_job' )->pending;
+	if ( $pending && ( ! isset( $_GET['post_status'] ) || 'pending' !== $_GET['post_status'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		echo '<div class="notice notice-info"><p>' . wp_kses_post( sprintf(
+			/* translators: 1: number of jobs, 2: link */
+			_n( '%1$d job sent in by staff is waiting for review. <a href="%2$s">Review it</a>, check the details, then click Publish.', '%1$d jobs sent in by staff are waiting for review. <a href="%2$s">Review them</a>, check the details, then click Publish.', $pending, 'unelife-job-board' ),
+			$pending,
+			esc_url( admin_url( 'edit.php?post_type=ulj_job&post_status=pending' ) )
+		) ) . '</p></div>';
 	}
 } );
 
@@ -191,6 +202,8 @@ add_action( 'admin_init', function () {
 				'default_email' => isset( $input['default_email'] ) ? sanitize_email( $input['default_email'] ) : '',
 				'footer_note'   => isset( $input['footer_note'] ) ? sanitize_textarea_field( $input['footer_note'] ) : '',
 				'empty_message' => isset( $input['empty_message'] ) ? sanitize_text_field( $input['empty_message'] ) : '',
+				'notify_email'  => isset( $input['notify_email'] ) ? sanitize_email( $input['notify_email'] ) : '',
+				'submit_code'   => isset( $input['submit_code'] ) ? trim( sanitize_text_field( $input['submit_code'] ) ) : '',
 			);
 		},
 	) );
@@ -241,6 +254,25 @@ function ulj_render_settings_page() {
 					</td>
 				</tr>
 			</table>
+
+			<h2><?php esc_html_e( 'Staff job submissions', 'unelife-job-board' ); ?></h2>
+			<p><?php echo wp_kses_post( __( 'Put <code>[unelife_job_submit]</code> on a page so staff can send in a job by filling out the template or uploading a finished advert. Submitted jobs wait under <strong>Jobs → Pending</strong> until someone publishes them.', 'unelife-job-board' ) ); ?></p>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="ulj_notify_email"><?php esc_html_e( 'Email new submissions to', 'unelife-job-board' ); ?></label></th>
+					<td>
+						<input type="email" class="regular-text" id="ulj_notify_email" name="ulj_settings[notify_email]" value="<?php echo esc_attr( $s['notify_email'] ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
+						<p class="description"><?php esc_html_e( 'Who should be told when a job is waiting for review. Leave empty to use the site admin email.', 'unelife-job-board' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ulj_submit_code"><?php esc_html_e( 'Staff passcode', 'unelife-job-board' ); ?></label></th>
+					<td>
+						<input type="text" class="regular-text" id="ulj_submit_code" name="ulj_settings[submit_code]" value="<?php echo esc_attr( $s['submit_code'] ); ?>" autocomplete="off">
+						<p class="description"><?php esc_html_e( 'Staff who are logged in to this website can always submit. To let staff without a website login submit too, set a passcode and share it with them. Leave empty to allow logged-in staff only.', 'unelife-job-board' ); ?></p>
+					</td>
+				</tr>
+			</table>
 			<?php submit_button(); ?>
 		</form>
 	</div>
@@ -265,6 +297,13 @@ function ulj_render_help_page() {
 			<li><?php echo wp_kses_post( __( 'Optional: write a one-or-two sentence <strong>Excerpt</strong>; it is shown on the job board card.', 'unelife-job-board' ) ); ?></li>
 			<li><?php echo wp_kses_post( __( 'Click <strong>Publish</strong>. The job appears on the board straight away and disappears automatically after the closing date.', 'unelife-job-board' ) ); ?></li>
 		</ol>
+		<h2><?php esc_html_e( 'Let staff send in jobs', 'unelife-job-board' ); ?></h2>
+		<ol>
+			<li><?php echo wp_kses_post( __( 'Create a page (e.g. <strong>Submit a job</strong>), add a Shortcode block with <code>[unelife_job_submit]</code> and publish it.', 'unelife-job-board' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( 'Under <strong>Jobs → Settings</strong>, choose who gets an email for new submissions, and optionally set a staff passcode for staff without a website login.', 'unelife-job-board' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( 'Staff either <strong>fill out the template</strong> on the page or <strong>upload a finished job advert</strong> (PDF, Word or image). A Word version of the template is available to download from the page.', 'unelife-job-board' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( 'Each submission is saved as <strong>Pending</strong>. Open it from <strong>Jobs → All jobs → Pending</strong>, check it, then click <strong>Publish</strong>.', 'unelife-job-board' ) ); ?></li>
+		</ol>
 		<h2><?php esc_html_e( 'Shortcode options', 'unelife-job-board' ); ?></h2>
 		<table class="widefat striped" style="max-width:860px">
 			<thead><tr><th><?php esc_html_e( 'Example', 'unelife-job-board' ); ?></th><th><?php esc_html_e( 'What it does', 'unelife-job-board' ); ?></th></tr></thead>
@@ -274,6 +313,7 @@ function ulj_render_help_page() {
 				<tr><td><code>[unelife_jobs type="casual"]</code></td><td><?php esc_html_e( 'Only one job type.', 'unelife-job-board' ); ?></td></tr>
 				<tr><td><code>[unelife_jobs limit="3" filters="no"]</code></td><td><?php esc_html_e( 'The 3 newest jobs without the search bar, e.g. for a home page.', 'unelife-job-board' ); ?></td></tr>
 				<tr><td><code>[unelife_jobs show_closed="yes"]</code></td><td><?php esc_html_e( 'Also list jobs whose closing date has passed (marked Closed).', 'unelife-job-board' ); ?></td></tr>
+				<tr><td><code>[unelife_job_submit]</code></td><td><?php esc_html_e( 'The staff form for sending in a job (template or uploaded advert).', 'unelife-job-board' ); ?></td></tr>
 			</tbody>
 		</table>
 	</div>

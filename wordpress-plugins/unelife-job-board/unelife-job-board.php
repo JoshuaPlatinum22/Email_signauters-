@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       UNE Life Job Board
- * Description:       Post and manage UNE Life job vacancies. Show the board on any page with the shortcode [unelife_jobs].
- * Version:           1.0.3
+ * Description:       Post and manage UNE Life job vacancies. Show the board with [unelife_jobs] and let staff send in jobs with [unelife_job_submit].
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            UNE Life IT
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ULJ_VERSION', '1.0.3' );
+define( 'ULJ_VERSION', '1.1.0' );
 define( 'ULJ_FILE', __FILE__ );
 define( 'ULJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ULJ_URL', plugin_dir_url( __FILE__ ) );
@@ -23,6 +23,7 @@ require_once ULJ_DIR . 'includes/helpers.php';
 require_once ULJ_DIR . 'includes/post-types.php';
 require_once ULJ_DIR . 'includes/admin.php';
 require_once ULJ_DIR . 'includes/frontend.php';
+require_once ULJ_DIR . 'includes/submit.php';
 
 register_activation_hook( __FILE__, 'ulj_activate' );
 register_deactivation_hook( __FILE__, 'ulj_deactivate' );
