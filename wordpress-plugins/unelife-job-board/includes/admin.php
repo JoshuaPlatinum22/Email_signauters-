@@ -30,7 +30,21 @@ function ulj_render_details_box( $post ) {
 		if ( ! empty( $by['notes'] ) ) {
 			echo '<br><strong>' . esc_html__( 'Notes:', 'unelife-job-board' ) . '</strong> ' . esc_html( $by['notes'] );
 		}
+		if ( isset( $by['imported'] ) && is_array( $by['imported'] ) ) {
+			echo '<br>' . ( $by['imported']
+				/* translators: %s: list of details */
+				? esc_html( sprintf( __( 'Read from their job advert: %s. Please check these before publishing.', 'unelife-job-board' ), implode( ', ', $by['imported'] ) ) )
+				: esc_html__( 'Their job advert could not be read automatically (it may be a scan or picture), so please type the details in.', 'unelife-job-board' ) );
+		}
 		echo '</p></div>';
+	}
+
+	$advert = (string) get_post_meta( $post->ID, '_ulj_advert_url', true );
+	if ( $advert && preg_match( '/\.(pdf|docx)$/i', wp_parse_url( $advert, PHP_URL_PATH ) ) ) {
+		$link = wp_nonce_url( admin_url( 'admin-post.php?action=ulj_read_advert&post=' . $post->ID ), 'ulj_read_advert_' . $post->ID );
+		echo '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;background:#f6f7f7;border:1px solid #dcdcde;border-radius:4px">';
+		echo '<a class="button button-secondary" href="' . esc_url( $link ) . '" onclick="return confirm(\'' . esc_js( __( 'Fill in the empty job details from the advert and replace the description with the advert\'s text? Save any changes first.', 'unelife-job-board' ) ) . '\')">' . esc_html__( 'Read details from the job advert', 'unelife-job-board' ) . '</a>';
+		echo '<span class="description">' . esc_html__( 'Fills in empty details (pay, hours, contacts…) and replaces the description with the text of the attached advert.', 'unelife-job-board' ) . '</span></div>';
 	}
 	echo '<p class="description" style="margin-bottom:12px">' . esc_html__( 'Write the role description in the main editor above. Choose the Area and Job type in the sidebar.', 'unelife-job-board' ) . '</p>';
 	echo '<table class="form-table ulj-fields" role="presentation"><tbody>';
@@ -96,6 +110,44 @@ add_action( 'save_post_ulj_job', function ( $post_id ) {
 		} else {
 			update_post_meta( $post_id, '_ulj_' . $key, $value );
 		}
+	}
+} );
+
+/* "Read details from the job advert" button. */
+add_action( 'admin_post_ulj_read_advert', function () {
+	$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+	check_admin_referer( 'ulj_read_advert_' . $id );
+	if ( ! $id || 'ulj_job' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+		wp_die( esc_html__( 'Sorry, you cannot edit this job.', 'unelife-job-board' ) );
+	}
+	$url  = (string) get_post_meta( $id, '_ulj_advert_url', true );
+	$file = '';
+	$att  = $url ? attachment_url_to_postid( $url ) : 0;
+	if ( $att ) {
+		$file = get_attached_file( $att );
+	} elseif ( $url ) {
+		$uploads = wp_get_upload_dir();
+		if ( 0 === strpos( $url, $uploads['baseurl'] ) ) {
+			$file = $uploads['basedir'] . substr( $url, strlen( $uploads['baseurl'] ) );
+		}
+	}
+	$filled = ( $file && false === strpos( $file, '..' ) ) ? ulj_import_advert( $id, $file, true ) : array();
+	set_transient( 'ulj_read_' . get_current_user_id(), $filled, 120 );
+	wp_safe_redirect( admin_url( 'post.php?post=' . $id . '&action=edit&ulj_read=1' ) );
+	exit;
+} );
+
+add_action( 'admin_notices', function () {
+	if ( empty( $_GET['ulj_read'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	$filled = get_transient( 'ulj_read_' . get_current_user_id() );
+	delete_transient( 'ulj_read_' . get_current_user_id() );
+	if ( $filled ) {
+		/* translators: %s: list of details */
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( __( 'Read from the job advert: %s. Please check them.', 'unelife-job-board' ), implode( ', ', $filled ) ) ) . '</p></div>';
+	} else {
+		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'Nothing new could be read from the job advert. It may be a scanned picture, or the details may already be filled in.', 'unelife-job-board' ) . '</p></div>';
 	}
 } );
 
@@ -301,7 +353,7 @@ function ulj_render_help_page() {
 		<ol>
 			<li><?php echo wp_kses_post( __( 'Create a page (e.g. <strong>Submit a job</strong>), add a Shortcode block with <code>[unelife_job_submit]</code> and publish it.', 'unelife-job-board' ) ); ?></li>
 			<li><?php echo wp_kses_post( __( 'Under <strong>Jobs → Settings</strong>, choose who gets an email for new submissions, and optionally set a staff passcode for staff without a website login.', 'unelife-job-board' ) ); ?></li>
-			<li><?php echo wp_kses_post( __( 'Staff either <strong>fill out the template</strong> on the page or <strong>upload a finished job advert</strong> (PDF, Word or image). A Word version of the template is available to download from the page.', 'unelife-job-board' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( 'Staff either <strong>fill out the template</strong> on the page or <strong>upload a finished job advert</strong> (PDF, Word or image). A Word version of the template is available to download from the page. Details in an uploaded PDF or Word advert are read and filled in automatically; use <strong>Read details from the job advert</strong> in a job\'s Job details box to do it again.', 'unelife-job-board' ) ); ?></li>
 			<li><?php echo wp_kses_post( __( 'Each submission is saved as <strong>Pending</strong>. Open it from <strong>Jobs → All jobs → Pending</strong>, check it, then click <strong>Publish</strong>.', 'unelife-job-board' ) ); ?></li>
 		</ol>
 		<h2><?php esc_html_e( 'Shortcode options', 'unelife-job-board' ); ?></h2>

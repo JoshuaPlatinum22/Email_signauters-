@@ -196,7 +196,8 @@ function ulj_handle_submission() {
 		if ( ! $input ) {
 			continue;
 		}
-		$url = ulj_store_upload( $input, $job_id );
+		$attachment = ulj_store_upload( $input, $job_id );
+		$url        = $attachment ? (string) wp_get_attachment_url( $attachment ) : '';
 		if ( ! $url ) {
 			wp_delete_post( $job_id, true );
 			$errors[] = __( 'Sorry, the file could not be uploaded. Please try again, or try saving it as a PDF.', 'unelife-job-board' );
@@ -209,18 +210,23 @@ function ulj_handle_submission() {
 				'ID'           => $job_id,
 				'post_content' => ( $values['summary'] ? '<p>' . esc_html( $values['summary'] ) . '</p>' : '' ) . '<p><img src="' . esc_url( $url ) . '" alt="' . esc_attr( sprintf( /* translators: %s: job title */ __( 'Job advert: %s', 'unelife-job-board' ), $values['title'] ) ) . '" style="max-width:100%;height:auto"></p>',
 			) );
+		} elseif ( 'advert_url' === $meta ) {
+			// Fill in the job from the advert's text (details typed on the form are kept).
+			$imported = ulj_import_advert( $job_id, get_attached_file( $attachment ), true );
 		}
 	}
 
 	update_post_meta( $job_id, '_ulj_submitted_by', array(
-		'name'  => $values['your_name'],
-		'email' => $values['your_email'],
-		'notes' => $values['notes'],
-		'mode'  => $mode,
-		'time'  => time(),
+		'name'     => $values['your_name'],
+		'email'    => $values['your_email'],
+		'notes'    => $values['notes'],
+		'mode'     => $mode,
+		'time'     => time(),
+		'imported' => isset( $imported ) ? $imported : null,
 	) );
 
 	set_transient( $ip_key, (int) get_transient( $ip_key ) + 1, HOUR_IN_SECONDS );
+	$values['imported'] = isset( $imported ) ? $imported : null;
 	ulj_notify_submission( $job_id, $values );
 	ulj_submission_done();
 }
@@ -283,7 +289,7 @@ function ulj_store_upload( $input, $job_id ) {
 		'test_form' => false,
 		'mimes'     => ulj_upload_mimes( 'ulj_advert' === $input ),
 	) );
-	return is_wp_error( $attachment ) ? '' : (string) wp_get_attachment_url( $attachment );
+	return is_wp_error( $attachment ) ? 0 : (int) $attachment;
 }
 
 /**
@@ -332,6 +338,12 @@ function ulj_notify_submission( $job_id, $v ) {
 		/* translators: %s: how the job was sent in */
 		sprintf( __( 'Sent as: %s', 'unelife-job-board' ), 'upload' === $v['mode'] ? __( 'Uploaded job advert', 'unelife-job-board' ) : __( 'Filled-out template', 'unelife-job-board' ) ),
 	);
+	if ( is_array( $v['imported'] ?? null ) ) {
+		$lines[] = $v['imported']
+			/* translators: %s: list of details */
+			? sprintf( __( 'Read from the advert: %s', 'unelife-job-board' ), implode( ', ', $v['imported'] ) )
+			: __( 'The advert could not be read automatically (it may be a scan or picture). Please type the details into the job.', 'unelife-job-board' );
+	}
 	if ( $v['notes'] ) {
 		/* translators: %s: notes */
 		$lines[] = sprintf( __( 'Notes: %s', 'unelife-job-board' ), $v['notes'] );
@@ -445,7 +457,7 @@ function ulj_render_submit_form() {
 
 	// Step 3b: the upload.
 	$out .= '<fieldset class="ulj-step" data-ulj-mode="upload"><legend><span class="ulj-step__n">3</span>' . esc_html__( 'Upload the job advert', 'unelife-job-board' ) . '</legend>';
-	$out .= '<div class="ulj-f ulj-f--wide"><label for="ulj_advert">' . esc_html__( 'Job advert', 'unelife-job-board' ) . ' <span class="ulj-req" aria-hidden="true">*</span></label><input type="file" id="ulj_advert" name="ulj_advert" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><small>' . esc_html__( 'PDF, Word, JPG or PNG, up to 10 MB. PDF works best for applicants.', 'unelife-job-board' ) . '</small></div>';
+	$out .= '<div class="ulj-f ulj-f--wide"><label for="ulj_advert">' . esc_html__( 'Job advert', 'unelife-job-board' ) . ' <span class="ulj-req" aria-hidden="true">*</span></label><input type="file" id="ulj_advert" name="ulj_advert" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><small>' . esc_html__( 'PDF, Word, JPG or PNG, up to 10 MB. The details in a PDF or Word advert (pay, hours, description and so on) are read and added to the job automatically. Anything you type on this form is used instead.', 'unelife-job-board' ) . '</small></div>';
 	$out .= '</fieldset>';
 
 	// Step 4: applying.
