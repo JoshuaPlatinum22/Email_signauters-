@@ -469,3 +469,49 @@ add_action( 'wp_head', function () {
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 } );
+
+/* ------------------------------------------------------------------ */
+/* Hide the theme's "Author: …" line on job pages                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Jobs are posted by UNE Life, not a person, so blank the author name the theme prints.
+ */
+function ulj_hide_author_name( $name ) {
+	if ( ! is_admin() && 'ulj_job' === get_post_type() ) {
+		return '';
+	}
+	return $name;
+}
+add_filter( 'the_author', 'ulj_hide_author_name', 99 );
+add_filter( 'get_the_author_display_name', 'ulj_hide_author_name', 99 );
+
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'ulj_job' ) ) {
+		return;
+	}
+	// Common author/byline markup used by WordPress themes.
+	echo '<style id="ulj-hide-author">.single-ulj_job .byline,.single-ulj_job .posted-by,.single-ulj_job .entry-author,.single-ulj_job .post-author,.single-ulj_job .meta-author,.single-ulj_job .author-meta,.single-ulj_job .entry-meta .author,.single-ulj_job .post-meta .author,.single-ulj_job .author-box,.single-ulj_job .about-author,.single-ulj_job .author-bio,.single-ulj_job .wp-block-post-author,.single-ulj_job .wp-block-post-author-name,.single-ulj_job .wp-block-post-author-biography{display:none!important}</style>' . "\n";
+}, 99 );
+
+add_action( 'wp_footer', function () {
+	if ( ! is_singular( 'ulj_job' ) ) {
+		return;
+	}
+	// Catch-all for other themes: hide the short line that holds a link to an author archive.
+	?>
+<script id="ulj-hide-author-js">
+(function () {
+	document.querySelectorAll('a[rel~="author"], a[href*="/author/"]').forEach(function (a) {
+		if (a.closest('.ulj, .ulj-single, .ulj-dialog')) return;
+		var el = a;
+		while (el.parentElement && el.parentElement !== document.body &&
+			el.parentElement.textContent.trim().length <= 60) {
+			el = el.parentElement;
+		}
+		el.style.display = 'none';
+	});
+})();
+</script>
+	<?php
+}, 99 );
